@@ -1,0 +1,184 @@
+/**
+ * Puente WhatsApp <-> Dialogflow — Al que le quede uno
+ *
+ * 1. Meta (WhatsApp Cloud API) manda aquí cada mensaje que recibe tu número.
+ * 2. Este código se lo pasa a Dialogflow (detectIntent).
+ * 3. Dialogflow entiende, llama a /api/precios si hace falta, y responde.
+ * 4. Este código convierte la respuesta a formato WhatsApp (texto, fotos, botones o lista) y la envía.
+ *
+ * Variables de entorno (todas como Secret en Vercel):
+ *   WA_TOKEN             token de acceso de WhatsApp (de tu app de Meta)
+ *   WA_PHONE_NUMBER_ID   ID del número de WhatsApp (en "API Setup")
+ *   WA_VERIFY_TOKEN      palabra que tú inventas para que Meta verifique el webhook
+ *   DIALOGFLOW_PROJECT   ID del proyecto de Dialogflow (newagent-hcjr)
+ *   GOOGLE_CLIENT_EMAIL  "client_email" del archivo JSON de la cuenta de servicio
+ *   GOOGLE_PRIVATE_KEY   "private_key" del mismo archivo JSON
+ */
+const crypto = require('crypto');
+
+const GRAPH = 'https://graph.facebook.com/v27.0';
+
+// ---------- 1. Permiso para hablar con Dialogflow (token de Google, con caché) ----------
+let googleToken = { valor: null, vence: 0 };
+
+async function tokenGoogle() {
+  if (googleToken.valor && Date.now() < googleToken.vence) return googleToken.valor;
+  const b64 = (obj) => Buffer.from(JSON.stringify(obj)).toString('base64url');
+  const ahora = Math.floor(Date.now() / 1000);
+  const encabezado = b64({ alg: 'RS256', typ: 'JWT' });
+  const datos = b64({
+    iss: process.env.GOOGLE_CLIENT_EMAIL,
+    scope: 'https://www.googleapis.com/auth/dialogflow',
+    aud: 'https://oauth2.googleapis.com/token',
+    iat: ahora,
+    exp: ahora + 3600,
+  });
+  const llave = process.env.GOOGLE_PRIVATE_KEY.replace(/\\n/g, '\n');
+  const firma = crypto.createSign('RSA-SHA256').update(`${encabezado}.${datos}`).sign(llave, 'base64url');
+
+  const resp = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+      assertion: `${encabezado}.${datos}.${firma}`,
+    }),
+  });
+  const json = await resp.json();
+  if (!json.access_token) throw new Error('Google no dio token: ' + JSON.stringify(json));
+  googleToken = { valor: json.access_token, vence: Date.now() + 50 * 60000 };
+  return googleToken.valor;
+}
+
+// ---------- 2. Preguntarle a Dialogflow ----------
+async function preguntarDialogflow(texto, telefono) {
+  // Una sesión por clienta: así Dialogflow recuerda el contexto (ej. si le preguntó el modelo)
+  const sesion = crypto.createHash('sha256').update(telefono).digest('hex').slice(0, 32);
+  const url = `https://dialogflow.googleapis.com/v2/projects/${process.env.DIALOGFLOW_PROJECT}/agent/sessions/${sesion}:detectIntent`;
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${await tokenGoogle()}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ queryInput: { text: { text: texto, languageCode: 'es' } } }),
+  });
+  const json = await resp.json();
+  if (json.error) throw new Error('Dialogflow: ' + json.error.message);
+  return json.queryResult;
+}
+
+// ---------- 3. Convertir la respuesta de Dialogflow a mensajes de WhatsApp ----------
+const corta = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
+
+function aMensajesWhatsApp(qr) {
+  const mensajes = [];
+  let texto = '';
+  let opciones = [];
+  const fotos = [];
+
+  for (const m of qr.fulfillmentMessages || []) {
+    if (m.text && m.text.text && !texto) texto = m.text.text.join('\n');
+    const rich = m.payload && m.payload.richContent;
+    if (rich) {
+      for (const grupo of rich) {
+        let foto = null;
+        for (const item of grupo) {
+          if (item.type === 'image') foto = { link: item.rawUrl };
+          if (item.type === 'info' && foto) foto.caption = `${item.title}\n${item.subtitle || ''}`.trim();
+          if (item.type === 'chips') opciones = item.options.map((o) => o.text);
+        }
+        if (foto) fotos.push(foto);
+      }
+    }
+  }
+  if (!texto) texto = qr.fulfillmentText || 'Perdón, no entendí. ¿Me lo dices de otra forma?';
+
+  // Fotos primero (máximo 3), luego el texto con botones o lista
+  fotos.slice(0, 3).forEach((f) => mensajes.push({ type: 'image', image: f }));
+
+  if (opciones.length === 0) {
+    mensajes.push({ type: 'text', text: { body: texto } });
+  } else if (opciones.length <= 3) {
+    // Botones de respuesta rápida (máximo 3, título de 20 caracteres)
+    mensajes.push({
+      type: 'interactive',
+      interactive: {
+        type: 'button',
+        body: { text: corta(texto, 1024) },
+        action: { buttons: opciones.map((o) => ({ type: 'reply', reply: { id: corta(o, 256), title: corta(o, 20) } })) },
+      },
+    });
+  } else {
+    // Lista desplegable (máximo 10 opciones, título de 24 caracteres)
+    mensajes.push({
+      type: 'interactive',
+      interactive: {
+        type: 'list',
+        body: { text: corta(texto, 1024) },
+        action: {
+          button: 'Ver opciones',
+          sections: [{ title: 'Modelos', rows: opciones.slice(0, 10).map((o) => ({ id: corta(o, 200), title: corta(o, 24), description: o.length > 24 ? corta(o, 72) : undefined })) }],
+        },
+      },
+    });
+  }
+  return mensajes;
+}
+
+// ---------- 4. Enviar por WhatsApp ----------
+// Los celulares de México llegan como 521XXXXXXXXXX, pero WhatsApp pide enviarles a 52XXXXXXXXXX
+const normalizar = (tel) => (/^521\d{10}$/.test(tel) ? '52' + tel.slice(3) : tel);
+
+async function enviar(telefono, mensaje) {
+  telefono = normalizar(telefono);
+  const resp = await fetch(`${GRAPH}/${process.env.WA_PHONE_NUMBER_ID}/messages`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messaging_product: 'whatsapp', to: telefono, ...mensaje }),
+  });
+  const json = await resp.json();
+  if (json.error) console.error('Error al enviar a WhatsApp:', json.error.message);
+}
+
+// ---------- 5. Leer el mensaje que llegó ----------
+function leerMensaje(body) {
+  const valor = body && body.entry && body.entry[0] && body.entry[0].changes && body.entry[0].changes[0].value;
+  const msg = valor && valor.messages && valor.messages[0];
+  if (!msg) return null;                       // avisos de "entregado/leído": se ignoran
+  let texto = null;
+  if (msg.type === 'text') texto = msg.text.body;
+  if (msg.type === 'interactive') {
+    const r = msg.interactive.button_reply || msg.interactive.list_reply;
+    texto = r && r.id;                         // al tocar un botón mandamos el texto completo de la opción
+  }
+  return { telefono: msg.from, texto };
+}
+
+// ---------- 6. Punto de entrada ----------
+module.exports = async (req, res) => {
+  // Verificación inicial: Meta comprueba que el webhook es tuyo
+  if (req.method === 'GET') {
+    const q = req.query || {};
+    if (q['hub.mode'] === 'subscribe' && q['hub.verify_token'] === process.env.WA_VERIFY_TOKEN) {
+      return res.status(200).send(q['hub.challenge']);
+    }
+    return res.status(403).send('Token de verificación incorrecto');
+  }
+
+  const entrada = leerMensaje(req.body);
+  if (!entrada) return res.status(200).send('ok');
+
+  try {
+    if (!entrada.texto) {
+      await enviar(entrada.telefono, { type: 'text', text: { body: 'Por ahora solo entiendo mensajes de texto 🙂. ¿En qué te ayudo?' } });
+    } else {
+      console.log('WhatsApp de', entrada.telefono.slice(-4), ':', entrada.texto);
+      const qr = await preguntarDialogflow(entrada.texto, entrada.telefono);
+      for (const m of aMensajesWhatsApp(qr)) await enviar(entrada.telefono, m);
+    }
+  } catch (err) {
+    console.error(err.message);
+    await enviar(entrada.telefono, { type: 'text', text: { body: 'Tuve un problema técnico 😥. En un momento te atiende una persona.' } });
+  }
+  res.status(200).send('ok');                   // siempre 200 para que Meta no reintente
+};
+
+module.exports._test = { aMensajesWhatsApp, leerMensaje };
