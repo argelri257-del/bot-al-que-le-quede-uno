@@ -34,8 +34,15 @@ async function leerMeta() {
   return porSku;
 }
 
-// "$1,149.00" -> 1149
-const aNumero = (txt) => (txt ? Number(String(txt).replace(/[^0-9.]/g, '')) || null : null);
+// Entiende "$1,149.00" (formato EE. UU.) y "$1.149,00" o "$699,00" (formato latino) -> 1149 / 699
+function aNumero(txt) {
+  if (!txt) return null;
+  let s = String(txt).replace(/[^0-9.,]/g, '');          // quita "$", "MXN", espacios
+  const dec = s.match(/[.,](\d{1,2})$/);                 // ¿termina en ,00 o .00? eso son centavos
+  if (dec) s = s.slice(0, -dec[0].length).replace(/[.,]/g, '') + '.' + dec[1];
+  else s = s.replace(/[.,]/g, '');
+  return Number(s) || null;
+}
 
 // ---------- 2. Unir Excel + Meta ----------
 async function catalogoActual() {
