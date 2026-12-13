@@ -99,7 +99,7 @@ function responder(catalogo, marca, color, textoClienta) {
   // Si Dialogflow no detectó la marca, el webhook la pide (con botones de ejemplo)
   if (!marca) {
     return {
-      texto: '¿Qué modelo te interesa? 👟 Elige una marca en "Ver opciones" o escríbeme el personaje (por ejemplo: Snoopy).',
+      texto: '¿Qué modelo te interesa? 👟 Elige una marca en "Ver marcas" 👇 o escríbeme el personaje (por ejemplo: Snoopy).',
       chips: menuMarcas(catalogo),
     };
   }
@@ -122,7 +122,7 @@ function responder(catalogo, marca, color, textoClienta) {
     const uno = encontrados.length === 1;
     return {
       texto: `Esto tengo de ${marca}${color ? ' en ' + color : ''}:\n${lineas.join('\n')}` +
-        (uno ? `\n\n${preguntaTalla(encontrados[0])}` : '\n\n¿Cuál te gusta? Elígelo en "Ver opciones" 👇'),
+        (uno ? `\n\n${preguntaTalla(encontrados[0])}` : '\n\n¿Cuál te gusta? Elígelo aquí abajo 👇'),
       tarjetas: encontrados,
       producto: uno ? encontrados[0] : null,
       chips: uno ? chipsProducto(encontrados[0]) : encontrados.map((p) => `precio ${nombre(p)}`),
@@ -132,7 +132,7 @@ function responder(catalogo, marca, color, textoClienta) {
   const min = Math.min(...precios), max = Math.max(...precios);
   const rango = !precios.length ? '' : min === max ? ` y cuestan ${pesos(min)}` : ` desde ${pesos(min)} hasta ${pesos(max)}`;
   return {
-    texto: `Tengo ${encontrados.length} modelos de ${marca}${rango}. Desliza las fotos o elige uno en "Ver opciones" 👇`,
+    texto: `Tengo ${encontrados.length} modelos de ${marca}${rango}. Desliza las fotos o elige uno en "Ver modelos" 👇`,
     tarjetas: encontrados,
     chips: [...new Set(encontrados.map(nombre))].slice(0, 10).map((n) => `precio ${n}`),
   };
@@ -147,7 +147,7 @@ function chipsProducto(p) {
   return [...tallas, 'Ver otro modelo', 'Hablar con asesora'];
 }
 const preguntaTalla = (p) => rangoTallas(p.tallas)
-  ? '¿Qué talla buscas? Elígela en "Ver tallas" o escríbeme el número (por ejemplo: 24 o 24.5)'
+  ? '¿Qué talla buscas? Elígela en "Elegir talla" 👇 o escríbeme el número (por ejemplo: 24 o 24.5)'
   : '¿Qué talla buscas? Escríbeme el número (por ejemplo: 24)';
 
 // Menú de marcas: las 9 con más modelos + catálogo completo
@@ -204,7 +204,7 @@ function responderCompra(producto, talla, confirmarTalla) {
     const r = rangoTallas(producto.tallas);
     const rango = r ? ` (los manejamos de la ${r.min} a la ${r.max})` : '';
     return {
-      texto: `¡Perfecto! 🛍️ ¿En qué talla quieres tus ${nombre(producto)}${rango}? Elígela en "Ver opciones" o escríbeme el número.`,
+      texto: `¡Perfecto! 🛍️ ¿En qué talla quieres tus ${nombre(producto)}${rango}? Elígela en "Elegir talla" 👇 o escríbeme el número.`,
       producto, comprando: true, chips: r ? chipsProducto(producto) : null,
     };
   }

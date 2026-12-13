@@ -141,13 +141,25 @@ function aMensajesWhatsApp(qr) {
         type: 'list',
         body: { text: corta(texto, 1024) },
         action: {
-          button: 'Ver opciones',
-          sections: [{ title: 'Modelos', rows: opciones.slice(0, 10).map((o) => ({ id: corta(o, 200), title: corta(capital(etiqueta(o)), 24), description: etiqueta(o).length > 24 ? corta(capital(etiqueta(o)), 72) : undefined })) }],
+          button: nombreBoton(opciones),
+          sections: [{ title: tituloLista(opciones), rows: opciones.slice(0, 10).map((o) => ({ id: corta(o, 200), title: corta(capital(etiqueta(o)), 24), description: etiqueta(o).length > 24 ? corta(capital(etiqueta(o)), 72) : undefined })) }],
         },
       },
     });
   }
   return mensajes;
+}
+
+// Texto del botón que abre la lista (máx. 20 caracteres) según lo que contiene
+function nombreBoton(opciones) {
+  if (opciones.some((o) => /^talla\s/i.test(o))) return '👟 Elegir talla';
+  if (opciones.includes('Ver catálogo completo')) return '🏷️ Ver marcas';
+  return '👀 Ver modelos';
+}
+function tituloLista(opciones) {
+  if (opciones.some((o) => /^talla\s/i.test(o))) return 'Tallas disponibles';
+  if (opciones.includes('Ver catálogo completo')) return 'Marcas';
+  return 'Modelos';
 }
 
 // ---------- 4. Enviar por WhatsApp ----------
