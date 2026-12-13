@@ -87,6 +87,14 @@ function responder(catalogo, marca, color, textoClienta) {
     return { texto: `¡Buena elección! 👟\n${lineas.join('\n')}`, tarjetas: exactos.slice(0, 3) };
   }
 
+  // Si Dialogflow no detectó la marca, el webhook la pide (con botones de ejemplo)
+  if (!marca) {
+    return {
+      texto: '¿De qué modelo quieres saber el precio? 👟 Por ejemplo: Snoopy, Kuromi o Converse',
+      chips: ['precio snoopy', 'precio kuromi', 'precio converse'],
+    };
+  }
+
   const deMarca = catalogo.filter((p) => p.marcas.includes(marca));
   const encontrados = color ? deMarca.filter((p) => p.colores.includes(color)) : deMarca;
 
