@@ -1,0 +1,7 @@
+{
+  "name": "bot-al-que-le-quede-uno",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Webhook de Dialogflow ES para consultar precios del catálogo de Meta",
+  "license": "MIT"
+}

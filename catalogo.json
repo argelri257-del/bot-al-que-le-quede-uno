@@ -1,0 +1,1708 @@
+[
+ {
+  "sku": "AQ-D001",
+  "seccion": "Dama",
+  "modelo": "Snoopy de lona",
+  "color": "Blanco",
+  "tallas": "22–27",
+  "precio": 699,
+  "foto": "https://lh3.googleusercontent.com/d/11tjlQ22afFIrJfemMbYyfRHuGHbxPMc_=w1080",
+  "marcas": [
+   "snoopy"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-D002",
+  "seccion": "Dama",
+  "modelo": "Snoopy",
+  "color": "Latte/negro",
+  "tallas": "23–26",
+  "precio": 799,
+  "foto": "https://lh3.googleusercontent.com/d/111fxWgAt0GJQAcxVA_AKuM2Yoky8uxU2=w1080",
+  "marcas": [
+   "snoopy"
+  ],
+  "colores": [
+   "negro",
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-D003",
+  "seccion": "Dama",
+  "modelo": "Kuromi plataforma",
+  "color": "Negro/morado",
+  "tallas": "23–26",
+  "precio": 799,
+  "foto": "https://lh3.googleusercontent.com/d/1EtWJ3bbXRx66Mz9Sl4GKehOihOoXv9CE=w1080",
+  "marcas": [
+   "sanrio",
+   "kuromi"
+  ],
+  "colores": [
+   "negro",
+   "morado"
+  ]
+ },
+ {
+  "sku": "AQ-D004",
+  "seccion": "Dama",
+  "modelo": "Urban Shoes skate",
+  "color": "Rosa",
+  "tallas": "22–25.5",
+  "precio": 699,
+  "foto": "https://lh3.googleusercontent.com/d/1XN-6M3nGrDjETTezVuFA8pL1GeEFug8P=w1080",
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "rosa"
+  ]
+ },
+ {
+  "sku": "AQ-D005",
+  "seccion": "Dama",
+  "modelo": "Panam leopardo",
+  "color": "Negro con leopardo",
+  "tallas": "23–26",
+  "precio": 729,
+  "foto": "https://lh3.googleusercontent.com/d/1Qpxoks9_BhEUf3cgdZU0AnmHNG2Z-DaL=w1080",
+  "marcas": [
+   "panam"
+  ],
+  "colores": [
+   "negro",
+   "animal print"
+  ]
+ },
+ {
+  "sku": "AQ-D006",
+  "seccion": "Dama",
+  "modelo": "Next&Co charms",
+  "color": "Camel con llavero",
+  "tallas": "22–26.5",
+  "precio": 599,
+  "foto": "https://lh3.googleusercontent.com/d/1N28rYjp_qUF-uTwbs5-M3DouiOwqB7Bx=w1080",
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "camel"
+  ]
+ },
+ {
+  "sku": "AQ-D007",
+  "seccion": "Dama",
+  "modelo": "Snoopy aviador",
+  "color": "Latte, suela miel",
+  "tallas": "22–27",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/19IXcSlirtNR2TWWUQADYZ-y9mbzRdvUX=w1080",
+  "marcas": [
+   "snoopy"
+  ],
+  "colores": [
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-D008",
+  "seccion": "Dama",
+  "modelo": "Snoopy",
+  "color": "Blanco/amarillo",
+  "tallas": "22–27",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1RwSYRewOquw454BKFxrtSvJzV0T-GNId=w1080",
+  "marcas": [
+   "snoopy"
+  ],
+  "colores": [
+   "blanco",
+   "amarillo"
+  ]
+ },
+ {
+  "sku": "AQ-D009",
+  "seccion": "Dama",
+  "modelo": "Kuromi",
+  "color": "Blanco/negro",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1oRDUiBzuzW1z_hN4EchQVmK_Gbwr4UBI=w1080",
+  "marcas": [
+   "sanrio",
+   "kuromi"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-D010",
+  "seccion": "Dama",
+  "modelo": "Kuromi estrellas",
+  "color": "Negro/lila",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1kc0QKiDtW-3aIh3u4APBcVJauV1XTD9U=w1080",
+  "marcas": [
+   "sanrio",
+   "kuromi"
+  ],
+  "colores": [
+   "negro",
+   "lila"
+  ]
+ },
+ {
+  "sku": "AQ-D011",
+  "seccion": "Dama",
+  "modelo": "My Melody",
+  "color": "Blanco/rosa",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1Uj35NVFdvvyqz6IlCAJiPxQfC1Bx-OJD=w1080",
+  "marcas": [
+   "sanrio",
+   "my melody"
+  ],
+  "colores": [
+   "blanco",
+   "rosa"
+  ]
+ },
+ {
+  "sku": "AQ-D012",
+  "seccion": "Dama",
+  "modelo": "Panam bota-tenis",
+  "color": "Negro/fiusha",
+  "tallas": "22–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1V_LngfWPoHIgB2lOUuAPBjA2bW0OMyDK=w1080",
+  "marcas": [
+   "panam"
+  ],
+  "colores": [
+   "negro",
+   "fiusha"
+  ]
+ },
+ {
+  "sku": "AQ-D013",
+  "seccion": "Dama",
+  "modelo": "Panam bota-tenis",
+  "color": "Beige con leopardo",
+  "tallas": "22–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1r_6hvZ7a8vpMSJkmNFIkCB6NW9lwueOc=w1080",
+  "marcas": [
+   "panam"
+  ],
+  "colores": [
+   "beige",
+   "animal print"
+  ]
+ },
+ {
+  "sku": "AQ-D014",
+  "seccion": "Dama",
+  "modelo": "Next&Co víbora",
+  "color": "Negro con víbora",
+  "tallas": "22–26.5",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1hTOyQ6It7nxPt3Ozuurhj8Vuqq0H6MJV=w1080",
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-D015",
+  "seccion": "Dama",
+  "modelo": "Champion plataforma",
+  "color": "Negro/dorado",
+  "tallas": "22–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1JTo2tuzKlMc513aZbjXfDrRVpJe4sFhm=w1080",
+  "marcas": [
+   "champion"
+  ],
+  "colores": [
+   "negro",
+   "dorado"
+  ]
+ },
+ {
+  "sku": "AQ-D016",
+  "seccion": "Dama",
+  "modelo": "Thalía Sodi retro",
+  "color": "Negro",
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "thalía sodi"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-D017",
+  "seccion": "Dama",
+  "modelo": "Thalía Sodi retro",
+  "color": "Chocolate",
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "thalía sodi"
+  ],
+  "colores": [
+   "café"
+  ]
+ },
+ {
+  "sku": "AQ-D018",
+  "seccion": "Dama",
+  "modelo": "Thalía Sodi",
+  "color": "Animal print",
+  "tallas": null,
+  "precio": 629,
+  "foto": null,
+  "marcas": [
+   "thalía sodi"
+  ],
+  "colores": [
+   "animal print"
+  ]
+ },
+ {
+  "sku": "AQ-D019",
+  "seccion": "Dama",
+  "modelo": "Belinda agujetas de perlas",
+  "color": null,
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "belinda"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-D020",
+  "seccion": "Dama",
+  "modelo": "Belinda plataforma",
+  "color": "Blanco",
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "belinda"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-D021",
+  "seccion": "Dama",
+  "modelo": "Belinda plataforma",
+  "color": "Negro/cheetah",
+  "tallas": null,
+  "precio": 485,
+  "foto": null,
+  "marcas": [
+   "belinda"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-D022",
+  "seccion": "Dama",
+  "modelo": "Urban Shoes gamuza",
+  "color": "Celeste",
+  "tallas": null,
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "celeste"
+  ]
+ },
+ {
+  "sku": "AQ-D023",
+  "seccion": "Dama",
+  "modelo": "Urban Shoes gamuza",
+  "color": "Lila",
+  "tallas": null,
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "lila"
+  ]
+ },
+ {
+  "sku": "AQ-D024",
+  "seccion": "Dama",
+  "modelo": "Adidas Street Talk",
+  "color": null,
+  "tallas": null,
+  "precio": 1399,
+  "foto": null,
+  "marcas": [
+   "adidas"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-D025",
+  "seccion": "Dama",
+  "modelo": "Stitch bota",
+  "color": "Azul",
+  "tallas": null,
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "stitch"
+  ],
+  "colores": [
+   "azul"
+  ]
+ },
+ {
+  "sku": "AQ-D026",
+  "seccion": "Dama",
+  "modelo": "Stitch bota",
+  "color": "Morado",
+  "tallas": null,
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "stitch"
+  ],
+  "colores": [
+   "morado"
+  ]
+ },
+ {
+  "sku": "AQ-D027",
+  "seccion": "Dama",
+  "modelo": "Next&Co cámara de aire",
+  "color": "Azul",
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "azul"
+  ]
+ },
+ {
+  "sku": "AQ-D028",
+  "seccion": "Dama",
+  "modelo": "Next&Co cámara de aire",
+  "color": "Rosa",
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "rosa"
+  ]
+ },
+ {
+  "sku": "AQ-D029",
+  "seccion": "Dama",
+  "modelo": "Next&Co cámara de aire",
+  "color": "Amarillo",
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "amarillo"
+  ]
+ },
+ {
+  "sku": "AQ-D030",
+  "seccion": "Dama",
+  "modelo": "Belinda botín",
+  "color": "Latte",
+  "tallas": null,
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "belinda"
+  ],
+  "colores": [
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-D031",
+  "seccion": "Dama",
+  "modelo": "Belinda",
+  "color": "Cebra",
+  "tallas": "22–27",
+  "precio": 629,
+  "foto": null,
+  "marcas": [
+   "belinda"
+  ],
+  "colores": [
+   "cebra"
+  ]
+ },
+ {
+  "sku": "AQ-D032",
+  "seccion": "Dama",
+  "modelo": "Belinda bota",
+  "color": "Glitter chocolate",
+  "tallas": "23–27",
+  "precio": 549,
+  "foto": null,
+  "marcas": [
+   "belinda"
+  ],
+  "colores": [
+   "café"
+  ]
+ },
+ {
+  "sku": "AQ-D033",
+  "seccion": "Dama",
+  "modelo": "Belinda",
+  "color": "Fiusha",
+  "tallas": "22–27",
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "belinda"
+  ],
+  "colores": [
+   "fiusha"
+  ]
+ },
+ {
+  "sku": "AQ-D034",
+  "seccion": "Dama",
+  "modelo": "Thalía Sodi",
+  "color": "Negro",
+  "tallas": "22–27",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "thalía sodi"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-D035",
+  "seccion": "Dama",
+  "modelo": "Thalía Sodi",
+  "color": "Blanco",
+  "tallas": "22–27",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "thalía sodi"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-D036",
+  "seccion": "Dama",
+  "modelo": "Thalía Sodi bota",
+  "color": "Beige con correa",
+  "tallas": "22–27",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "thalía sodi"
+  ],
+  "colores": [
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-D037",
+  "seccion": "Dama",
+  "modelo": "Next&Co retro",
+  "color": "Negro/blanco",
+  "tallas": "22–26.5",
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-D038",
+  "seccion": "Dama",
+  "modelo": "Stitch",
+  "color": "Mezclilla",
+  "tallas": "22–27",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "stitch"
+  ],
+  "colores": [
+   "azul"
+  ]
+ },
+ {
+  "sku": "AQ-D039",
+  "seccion": "Dama",
+  "modelo": "Stitch",
+  "color": "Rosa/azul",
+  "tallas": "22–27",
+  "precio": 849,
+  "foto": null,
+  "marcas": [
+   "stitch"
+  ],
+  "colores": [
+   "rosa",
+   "azul"
+  ]
+ },
+ {
+  "sku": "AQ-D040",
+  "seccion": "Dama",
+  "modelo": "Mickey",
+  "color": "Glitter blanco/rojo",
+  "tallas": "22–27",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "mickey"
+  ],
+  "colores": [
+   "blanco",
+   "rojo"
+  ]
+ },
+ {
+  "sku": "AQ-D041",
+  "seccion": "Dama",
+  "modelo": "Piglet",
+  "color": "Rosa",
+  "tallas": "22–27",
+  "precio": 949,
+  "foto": null,
+  "marcas": [
+   "piglet"
+  ],
+  "colores": [
+   "rosa"
+  ]
+ },
+ {
+  "sku": "AQ-D042",
+  "seccion": "Dama",
+  "modelo": "Goodyear bota combat",
+  "color": "Negra",
+  "tallas": "22–27",
+  "precio": 1099,
+  "foto": null,
+  "marcas": [
+   "goodyear"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-D043",
+  "seccion": "Dama",
+  "modelo": "Prokennex plataforma",
+  "color": "Rosa",
+  "tallas": "22–27",
+  "precio": 799,
+  "foto": null,
+  "marcas": [
+   "prokennex"
+  ],
+  "colores": [
+   "rosa"
+  ]
+ },
+ {
+  "sku": "AQ-D044",
+  "seccion": "Dama",
+  "modelo": "Toy Story",
+  "color": "Negro/rojo",
+  "tallas": "22–27",
+  "precio": 999,
+  "foto": null,
+  "marcas": [
+   "toy story"
+  ],
+  "colores": [
+   "negro",
+   "rojo"
+  ]
+ },
+ {
+  "sku": "AQ-D045",
+  "seccion": "Dama",
+  "modelo": "Snoopy",
+  "color": "Negro",
+  "tallas": "22–27",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "snoopy"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-D046",
+  "seccion": "Dama",
+  "modelo": "Snoopy",
+  "color": "Latte (hasta agotar)",
+  "tallas": "22–27",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "snoopy"
+  ],
+  "colores": [
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-D047",
+  "seccion": "Dama",
+  "modelo": "Snoopy",
+  "color": "Negro (hasta agotar)",
+  "tallas": "22–27",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "snoopy"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-D048",
+  "seccion": "Dama",
+  "modelo": "Minnie",
+  "color": "Latte/negro",
+  "tallas": null,
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "minnie"
+  ],
+  "colores": [
+   "negro",
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-D049",
+  "seccion": "Dama",
+  "modelo": "Champion plataforma",
+  "color": "Lila/blanco",
+  "tallas": null,
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "champion"
+  ],
+  "colores": [
+   "blanco",
+   "lila"
+  ]
+ },
+ {
+  "sku": "AQ-D050",
+  "seccion": "Dama",
+  "modelo": "Next&Co",
+  "color": "Blanco/multicolor",
+  "tallas": "22–26.5",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "blanco",
+   "multicolor"
+  ]
+ },
+ {
+  "sku": "AQ-D051",
+  "seccion": "Dama",
+  "modelo": "Thalía Sodi urbano",
+  "color": null,
+  "tallas": "Incluye 28",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "thalía sodi"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-D052",
+  "seccion": "Dama",
+  "modelo": "Cinnamoroll (Sanrio)",
+  "color": "Blanco",
+  "tallas": "23–26.5",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1ZmxN3khvOyCSGez1-93ZHelQwgMxVTdi=w1080",
+  "marcas": [
+   "sanrio",
+   "cinnamoroll"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-D053",
+  "seccion": "Dama",
+  "modelo": "My Melody plataforma",
+  "color": "Latte/beige",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1AN-AawuyKKBQ8rOMyhXV8MUd1NPD2ETK=w1080",
+  "marcas": [
+   "sanrio",
+   "my melody"
+  ],
+  "colores": [
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-D054",
+  "seccion": "Dama",
+  "modelo": "My Melody",
+  "color": "Rosa",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1tpqigVKCFxGkCpr1PDTYUH-r56rjbfnC=w1080",
+  "marcas": [
+   "sanrio",
+   "my melody"
+  ],
+  "colores": [
+   "rosa"
+  ]
+ },
+ {
+  "sku": "AQ-D055",
+  "seccion": "Dama",
+  "modelo": "Hello Kitty retro",
+  "color": "Café",
+  "tallas": "22–26.5",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/13A2U1SGxelxgEVI7m9S8JpCl9FrAyUGm=w1080",
+  "marcas": [
+   "sanrio",
+   "hello kitty"
+  ],
+  "colores": [
+   "café"
+  ]
+ },
+ {
+  "sku": "AQ-D056",
+  "seccion": "Dama",
+  "modelo": "Hello Kitty",
+  "color": "Negro/oro rosa",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1q-exef8DhcfHjSdATrurE_EWLJXz_kE9=w1080",
+  "marcas": [
+   "sanrio",
+   "hello kitty"
+  ],
+  "colores": [
+   "negro",
+   "rosa",
+   "oro rosa"
+  ]
+ },
+ {
+  "sku": "AQ-D057",
+  "seccion": "Dama",
+  "modelo": "Hello Kitty glitter",
+  "color": "Blanco/plata",
+  "tallas": "22–26.5",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1n9errtyWWoyhW5earI65sCkuNRJG-C3L=w1080",
+  "marcas": [
+   "sanrio",
+   "hello kitty"
+  ],
+  "colores": [
+   "blanco",
+   "plata"
+  ]
+ },
+ {
+  "sku": "AQ-D058",
+  "seccion": "Dama",
+  "modelo": "Pompompurin (Sanrio)",
+  "color": "Beige/amarillo",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1W4aiiv-_1ifw97eaSSKJnBgIxjGXs4Uh=w1080",
+  "marcas": [
+   "sanrio",
+   "pompompurin"
+  ],
+  "colores": [
+   "beige",
+   "amarillo"
+  ]
+ },
+ {
+  "sku": "AQ-D059",
+  "seccion": "Dama",
+  "modelo": "HPC Polo",
+  "color": "Negro",
+  "tallas": "23–26",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1exBpEWpvKDZ_CYgiDDFUOPkd0Xe5HLjP=w1080",
+  "marcas": [
+   "polo"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C001",
+  "seccion": "Caballero",
+  "modelo": "Urban Shoes skate",
+  "color": "Blanco/negro",
+  "tallas": "26–28.5",
+  "precio": 549,
+  "foto": "https://lh3.googleusercontent.com/d/16Y-agy1yKM6JMt_HQ_eekGfD3wtyZl5U=w1080",
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C002",
+  "seccion": "Caballero",
+  "modelo": "Urban Shoes retro",
+  "color": "Negro/latte",
+  "tallas": "25–29",
+  "precio": 549,
+  "foto": "https://lh3.googleusercontent.com/d/1vVDBrSewxOzQNilrPY-N8rVDMr6-8szh=w1080",
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "negro",
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-C003",
+  "seccion": "Caballero",
+  "modelo": "Panam bota",
+  "color": "Marfil/azul",
+  "tallas": "26–29",
+  "precio": 729,
+  "foto": "https://lh3.googleusercontent.com/d/1EVSOWUNtP_itaFvD1EAgxMtpqYWVTNNg=w1080",
+  "marcas": [
+   "panam"
+  ],
+  "colores": [
+   "beige",
+   "azul"
+  ]
+ },
+ {
+  "sku": "AQ-C004",
+  "seccion": "Caballero",
+  "modelo": "Dragon Ball Z",
+  "color": "Negro/azul",
+  "tallas": "25–29",
+  "precio": 799,
+  "foto": "https://lh3.googleusercontent.com/d/1ywojPeTsIhE4TcAd-H9Hl9eZodMFGqaP=w1080",
+  "marcas": [
+   "dragon ball"
+  ],
+  "colores": [
+   "negro",
+   "azul"
+  ]
+ },
+ {
+  "sku": "AQ-C005",
+  "seccion": "Caballero",
+  "modelo": "Dragon Ball Z clásico",
+  "color": "Negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1dGgE-_e_HRvXaLcFJlDYE-rAzG95Upvz=w1080",
+  "marcas": [
+   "dragon ball"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C006",
+  "seccion": "Caballero",
+  "modelo": "Kangaroos",
+  "color": "Blanco/negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1JqwhRQ11x2A-JCF31-1G2K57hz7YwLLl=w1080",
+  "marcas": [
+   "kangaroos"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C007",
+  "seccion": "Caballero",
+  "modelo": "Kangaroos running",
+  "color": "Gris/negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1kfwEVs68SoFYHrwTUN9a-TFs1gS16NM-=w1080",
+  "marcas": [
+   "kangaroos"
+  ],
+  "colores": [
+   "negro",
+   "gris"
+  ]
+ },
+ {
+  "sku": "AQ-C008",
+  "seccion": "Caballero",
+  "modelo": "Nautica",
+  "color": "Blanco",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1ARlBYPV280bLJf2cVUINYW5p6CmJoOf9=w1080",
+  "marcas": [
+   "nautica"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C009",
+  "seccion": "Caballero",
+  "modelo": "Nautica",
+  "color": "Negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1t7-vinl5Qkab5zW2gyrcc27H6V9KrHbM=w1080",
+  "marcas": [
+   "nautica"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C010",
+  "seccion": "Caballero",
+  "modelo": "Pirma air",
+  "color": "Blanco/negro",
+  "tallas": "25–29.5",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/17ST-mzfosirEIT2itv6MnG9eDdibFrPf=w1080",
+  "marcas": [
+   "pirma"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C011",
+  "seccion": "Caballero",
+  "modelo": "Pirma running",
+  "color": "Marino",
+  "tallas": "25–29.5",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1-kJ3PNBb2-ED4LT1SzIlWnNEhPEashUY=w1080",
+  "marcas": [
+   "pirma"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-C012",
+  "seccion": "Caballero",
+  "modelo": "Panam skate",
+  "color": "Negro/blanco",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1lkJJvgaMb93Vsp715NeuIxS0_0UvP3ls=w1080",
+  "marcas": [
+   "panam"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C013",
+  "seccion": "Caballero",
+  "modelo": "Karosso",
+  "color": "Blanco/marino",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1CJHA2RW-pLtGyG7jq8TfSZL9-R_Dyy0y=w1080",
+  "marcas": [
+   "karosso"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C014",
+  "seccion": "Caballero",
+  "modelo": "Next&Co retro",
+  "color": "Negro, suela miel",
+  "tallas": "25–29.5",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1DDMfOcRTxbIJf8gj8zFyRKT0DnSpLWH6=w1080",
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C015",
+  "seccion": "Caballero",
+  "modelo": "HPC Polo",
+  "color": "Negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1ospt0QGmq6M6rCVLv09tg1346jZcXXy_=w1080",
+  "marcas": [
+   "polo"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C016",
+  "seccion": "Caballero",
+  "modelo": "HPC Polo",
+  "color": "Café",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1B1MBXnfEajz8j47Xff_8-L5mEcsiUOKq=w1080",
+  "marcas": [
+   "polo"
+  ],
+  "colores": [
+   "café"
+  ]
+ },
+ {
+  "sku": "AQ-C017",
+  "seccion": "Caballero",
+  "modelo": "Adidas Courtwave",
+  "color": "Blanco",
+  "tallas": null,
+  "precio": 1249,
+  "foto": null,
+  "marcas": [
+   "adidas"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C018",
+  "seccion": "Caballero",
+  "modelo": "Adidas Rapid Court Low",
+  "color": "Negro/blanco",
+  "tallas": null,
+  "precio": 1249,
+  "foto": null,
+  "marcas": [
+   "adidas"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C019",
+  "seccion": "Caballero",
+  "modelo": "Puma Caven III",
+  "color": "Negro/blanco",
+  "tallas": null,
+  "precio": 1519,
+  "foto": null,
+  "marcas": [
+   "puma"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C020",
+  "seccion": "Caballero",
+  "modelo": "Puma Shuffle",
+  "color": "Blanco/negro",
+  "tallas": null,
+  "precio": 1099,
+  "foto": null,
+  "marcas": [
+   "puma"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C021",
+  "seccion": "Caballero",
+  "modelo": "Urban Shoes gamuza",
+  "color": "Negro",
+  "tallas": null,
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C022",
+  "seccion": "Caballero",
+  "modelo": "Urban Shoes gamuza",
+  "color": "Avellana",
+  "tallas": null,
+  "precio": 699,
+  "foto": null,
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "café"
+  ]
+ },
+ {
+  "sku": "AQ-C023",
+  "seccion": "Caballero",
+  "modelo": "Ducati retro",
+  "color": "Rojo",
+  "tallas": "26–28",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "ducati"
+  ],
+  "colores": [
+   "rojo"
+  ]
+ },
+ {
+  "sku": "AQ-C024",
+  "seccion": "Caballero",
+  "modelo": "Ducati retro",
+  "color": "Negro",
+  "tallas": "25–28",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "ducati"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C025",
+  "seccion": "Caballero",
+  "modelo": "Kangaroos",
+  "color": "Latte/negro",
+  "tallas": "25–29",
+  "precio": 899,
+  "foto": null,
+  "marcas": [
+   "kangaroos"
+  ],
+  "colores": [
+   "negro",
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-C026",
+  "seccion": "Caballero",
+  "modelo": "Charly cámara de aire",
+  "color": "Blanco/negro",
+  "tallas": "25–30",
+  "precio": 1299,
+  "foto": null,
+  "marcas": [
+   "charly"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C027",
+  "seccion": "Caballero",
+  "modelo": "Prokennex",
+  "color": "Camel",
+  "tallas": "26–30",
+  "precio": 749,
+  "foto": null,
+  "marcas": [
+   "prokennex"
+  ],
+  "colores": [
+   "camel"
+  ]
+ },
+ {
+  "sku": "AQ-C028",
+  "seccion": "Caballero",
+  "modelo": "Panam",
+  "color": "Blanco",
+  "tallas": "26–29",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "panam"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C029",
+  "seccion": "Caballero",
+  "modelo": "Next&Co retro",
+  "color": "Blanco/ámbar",
+  "tallas": "25–29.5",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C030",
+  "seccion": "Caballero",
+  "modelo": "Next&Co retro",
+  "color": "Beige/negro",
+  "tallas": "25–29.5",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "next&co"
+  ],
+  "colores": [
+   "negro",
+   "beige"
+  ]
+ },
+ {
+  "sku": "AQ-C031",
+  "seccion": "Caballero",
+  "modelo": "Urban Shoes retro",
+  "color": "Crema/gris",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "urban shoes"
+  ],
+  "colores": [
+   "beige",
+   "gris"
+  ]
+ },
+ {
+  "sku": "AQ-C032",
+  "seccion": "Caballero",
+  "modelo": "Kangaroos",
+  "color": "Negro/amarillo",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "kangaroos"
+  ],
+  "colores": [
+   "negro",
+   "amarillo"
+  ]
+ },
+ {
+  "sku": "AQ-C033",
+  "seccion": "Caballero",
+  "modelo": "Prokennex",
+  "color": "Blanco/negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "prokennex"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C034",
+  "seccion": "Caballero",
+  "modelo": "Kangaroos skate",
+  "color": "Blanco/negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "kangaroos"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C035",
+  "seccion": "Caballero",
+  "modelo": "Jack (Disney)",
+  "color": "Negro (bota)",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/18fCW9l2d-lKvAy70lPfSPBBYV9Sv1hyv=w1080",
+  "marcas": [
+   "jack",
+   "disney"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-C036",
+  "seccion": "Caballero",
+  "modelo": "Cars (Disney Pixar)",
+  "color": "Negro/blanco",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1wgy0yRHmt1b6ErFtn6nNw9yR4wsi0CQ2=w1080",
+  "marcas": [
+   "cars",
+   "disney"
+  ],
+  "colores": [
+   "negro",
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C037",
+  "seccion": "Caballero",
+  "modelo": "Kangaroos",
+  "color": "Azul marino",
+  "tallas": "25–29.5",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "kangaroos"
+  ],
+  "colores": [
+   "azul",
+   "azul marino"
+  ]
+ },
+ {
+  "sku": "AQ-C038",
+  "seccion": "Caballero",
+  "modelo": "Pirma",
+  "color": "Gris",
+  "tallas": "25–29.5",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "pirma"
+  ],
+  "colores": [
+   "gris"
+  ]
+ },
+ {
+  "sku": "AQ-C039",
+  "seccion": "Caballero",
+  "modelo": "Marvel Avengers",
+  "color": "Rojo",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1kRI9LtuZSEmPrFeyIC9eIIe0xHn6bAKF=w1080",
+  "marcas": [
+   "marvel avengers"
+  ],
+  "colores": [
+   "rojo"
+  ]
+ },
+ {
+  "sku": "AQ-C040",
+  "seccion": "Caballero",
+  "modelo": "Star Wars Chewie",
+  "color": null,
+  "tallas": "Incluye 28",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "star wars",
+   "chewbacca"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-C041",
+  "seccion": "Caballero",
+  "modelo": "Star Wars Chewie",
+  "color": "Café",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1Wq9C19gKVwAmvNAx67zrtukm9zhUtvt2=w1080",
+  "marcas": [
+   "star wars",
+   "chewbacca"
+  ],
+  "colores": [
+   "café"
+  ]
+ },
+ {
+  "sku": "AQ-C042",
+  "seccion": "Caballero",
+  "modelo": "Star Wars",
+  "color": null,
+  "tallas": "Incluye 28",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "star wars"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-C043",
+  "seccion": "Caballero",
+  "modelo": "Star Wars Stormtrooper",
+  "color": "Blanco",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1KkV_bgd8AedURJjaDfheWmKlmtZEHQMm=w1080",
+  "marcas": [
+   "star wars",
+   "stormtrooper"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-C044",
+  "seccion": "Caballero",
+  "modelo": "Toy Story Buzz Lightyear",
+  "color": "Gris/verde",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1GKDuojV3PU0lecayg-HVpei6gAA6F-BK=w1080",
+  "marcas": [
+   "toy story",
+   "buzz lightyear"
+  ],
+  "colores": [
+   "gris",
+   "verde"
+  ]
+ },
+ {
+  "sku": "AQ-C045",
+  "seccion": "Caballero",
+  "modelo": "Toy Story Sid",
+  "color": "Negro",
+  "tallas": "25–29",
+  "precio": null,
+  "foto": "https://lh3.googleusercontent.com/d/1KuDZONJ1PaS8Tn23qOaF3e6TKKZff0gY=w1080",
+  "marcas": [
+   "toy story",
+   "sid"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-U001",
+  "seccion": "Unisex",
+  "modelo": "Converse Chuck Taylor",
+  "color": "Negro",
+  "tallas": null,
+  "precio": 1149,
+  "foto": "https://lh3.googleusercontent.com/d/1WEJ04AvACYana1ej-5-pkVd4bOAJjh5i=w1080",
+  "marcas": [
+   "converse"
+  ],
+  "colores": [
+   "negro"
+  ]
+ },
+ {
+  "sku": "AQ-U002",
+  "seccion": "Unisex",
+  "modelo": "Converse Chuck Taylor",
+  "color": "Vino",
+  "tallas": null,
+  "precio": 1149,
+  "foto": "https://lh3.googleusercontent.com/d/1WEJ04AvACYana1ej-5-pkVd4bOAJjh5i=w1080",
+  "marcas": [
+   "converse"
+  ],
+  "colores": [
+   "vino"
+  ]
+ },
+ {
+  "sku": "AQ-U003",
+  "seccion": "Unisex",
+  "modelo": "Converse Chuck Taylor",
+  "color": "Blanco",
+  "tallas": null,
+  "precio": 1149,
+  "foto": "https://lh3.googleusercontent.com/d/1WEJ04AvACYana1ej-5-pkVd4bOAJjh5i=w1080",
+  "marcas": [
+   "converse"
+  ],
+  "colores": [
+   "blanco"
+  ]
+ },
+ {
+  "sku": "AQ-U004",
+  "seccion": "Unisex",
+  "modelo": "Converse Chuck Taylor",
+  "color": "Marino",
+  "tallas": null,
+  "precio": 1149,
+  "foto": "https://lh3.googleusercontent.com/d/1WEJ04AvACYana1ej-5-pkVd4bOAJjh5i=w1080",
+  "marcas": [
+   "converse"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-U005",
+  "seccion": "Unisex",
+  "modelo": "Converse Chuck Taylor",
+  "color": "Negro total",
+  "tallas": null,
+  "precio": 1149,
+  "foto": "https://lh3.googleusercontent.com/d/1WEJ04AvACYana1ej-5-pkVd4bOAJjh5i=w1080",
+  "marcas": [
+   "converse"
+  ],
+  "colores": [
+   "negro",
+   "negro total"
+  ]
+ },
+ {
+  "sku": "AQ-U006",
+  "seccion": "Unisex",
+  "modelo": "Converse Chuck Taylor",
+  "color": null,
+  "tallas": "Incluye 28",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "converse"
+  ],
+  "colores": []
+ },
+ {
+  "sku": "AQ-U007",
+  "seccion": "Unisex",
+  "modelo": "Converse Chuck Taylor",
+  "color": null,
+  "tallas": "Incluye 28",
+  "precio": null,
+  "foto": null,
+  "marcas": [
+   "converse"
+  ],
+  "colores": []
+ }
+]
