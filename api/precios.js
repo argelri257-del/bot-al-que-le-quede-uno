@@ -140,7 +140,7 @@ function rangoTallas(txt) {
   return n && n.length >= 2 ? { min: Number(n[0]), max: Number(n[n.length - 1]) } : null;
 }
 
-function responderTalla(producto, talla) {
+function responderTalla(producto, talla, comprando) {
   if (!producto) {
     return {
       texto: `Claro 🙂 ¿De qué modelo quieres saber si hay talla ${talla || ''}? Escríbeme la marca o el personaje (por ejemplo: Snoopy).`.replace('  ', ' '),
@@ -149,6 +149,8 @@ function responderTalla(producto, talla) {
   }
   if (!talla) return { texto: `¿Qué talla buscas de los ${nombre(producto)}? Escríbeme el número (por ejemplo: 24)`, producto };
   const r = rangoTallas(producto.tallas);
+  // Si ya había dicho que lo quiere y la talla está disponible (o hay que confirmarla), cerramos el pedido
+  if (comprando && (!r || (talla >= r.min && talla <= r.max))) return responderCompra(producto, talla, !r);
   if (!r) {
     return {
       texto: `Déjame confirmar si hay talla ${talla} en ${nombre(producto)} 🙏. Te comunico con una asesora para revisarlo.`,
@@ -167,13 +169,22 @@ function responderTalla(producto, talla) {
   };
 }
 
-function responderCompra(producto, talla) {
+function responderCompra(producto, talla, confirmarTalla) {
   if (!producto) {
     return { texto: '¡Con gusto! 🛍️ ¿Qué modelo te gustaría comprar? Escríbeme la marca o el personaje.', chips: ['precio snoopy', 'precio kuromi', 'precio converse'] };
   }
-  const t = talla ? ` talla ${talla}` : '';
+  // Primero la talla: ninguna vendedora cierra un pedido sin saberla
+  if (!talla) {
+    const r = rangoTallas(producto.tallas);
+    const rango = r ? ` (los manejamos de la ${r.min} a la ${r.max})` : '';
+    return {
+      texto: `¡Perfecto! 🛍️ ¿En qué talla quieres tus ${nombre(producto)}${rango}? Escríbeme el número, por ejemplo: 24`,
+      producto, comprando: true,
+    };
+  }
+  const extra = confirmarTalla ? `confirmar que haya talla ${talla}, el pago y el envío` : 'confirmar el pago y el envío';
   return {
-    texto: `¡Excelente elección! 🎉\nTu pedido: ${nombre(producto)}${t} — ${precioTexto(producto)}.\n\nUna asesora te escribe en breve para confirmar ${talla ? 'el pago y el envío' : 'tu talla, el pago y el envío'} 📦. ¡Gracias por comprar en Al que le quede uno!`,
+    texto: `¡Excelente elección! 🎉\nTu pedido: ${nombre(producto)} talla ${talla} — ${precioTexto(producto)}.\n\nUna asesora te escribe en breve para ${extra} 📦. ¡Gracias por comprar en Al que le quede uno!`,
     producto, talla,
   };
 }
@@ -182,7 +193,7 @@ function responderCompra(producto, talla) {
 function leerContexto(qr, catalogo) {
   const ctx = (qr.outputContexts || []).find((c) => c.name.endsWith('/contexts/producto_elegido'));
   const p = (ctx && ctx.parameters) || {};
-  return { producto: catalogo.find((x) => x.sku === p.sku) || null, talla: p.talla || null };
+  return { producto: catalogo.find((x) => x.sku === p.sku) || null, talla: p.talla || null, comprando: p.comprando === true || p.comprando === 'true' };
 }
 
 // ---------- 4. Formato de Dialogflow ----------
@@ -193,7 +204,7 @@ function tarjeta(p) {
   return items;
 }
 
-function formatoDialogflow({ texto, chips, tarjetas, producto, talla }, sesion) {
+function formatoDialogflow({ texto, chips, tarjetas, producto, talla, comprando }, sesion) {
   const rich = [];
   if (tarjetas) tarjetas.forEach((p) => rich.push(tarjeta(p)));
   if (chips) rich.push([{ type: 'chips', options: chips.map((text) => ({ text })) }]);
@@ -205,7 +216,7 @@ function formatoDialogflow({ texto, chips, tarjetas, producto, talla }, sesion) 
     respuesta.outputContexts = [{
       name: `${sesion}/contexts/producto_elegido`,
       lifespanCount: 5,
-      parameters: { sku: producto.sku, talla: talla || '' },
+      parameters: { sku: producto.sku, talla: talla || '', comprando: !!comprando },
     }];
   }
   return respuesta;
@@ -231,7 +242,7 @@ module.exports = async (req, res) => {
   const catalogo = await catalogoActual();
   const ctx = leerContexto(qr, catalogo);
   let r;
-  if (qr.action === 'talla.consultar') r = responderTalla(ctx.producto, Number(params.talla) || null);
+  if (qr.action === 'talla.consultar') r = responderTalla(ctx.producto, Number(params.talla) || null, ctx.comprando);
   else if (qr.action === 'compra.iniciar') r = responderCompra(ctx.producto, ctx.talla);
   else r = responder(catalogo, params.personaje_marca, params.color, qr.queryText);
   res.status(200).json(formatoDialogflow(r, sesion));
