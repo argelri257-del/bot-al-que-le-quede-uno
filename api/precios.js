@@ -56,7 +56,7 @@ async function catalogoActual() {
     .map((p) => {
       const m = meta[p.sku];
       if (!m) return p;
-      return { ...p, precio: aNumero(m.price) ?? p.precio, foto: m.image_url || p.foto, disponible: m.availability === 'in stock' };
+      return { ...p, precio: aNumero(m.price) ?? p.precio, foto: m.image_url || p.foto, disponible: m.availability === 'in stock', enMeta: true };
     })
     .filter((p) => p.disponible !== false);       // ocultar agotados
 }
@@ -72,7 +72,11 @@ const normal = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-
 
 // Si la clienta eligió un modelo de la lista, el texto trae su nombre completo:
 // buscamos ese modelo exacto (el nombre más largo que aparezca en el texto)
+const skuEnTexto = (txt) => ((txt || '').match(/AQ-[A-Z]\d{3}/i) || [''])[0].toUpperCase();
+
 function modeloExacto(catalogo, textoClienta) {
+  const sku = skuEnTexto(textoClienta);
+  if (sku) return catalogo.filter((p) => p.sku === sku);
   const t = normal(textoClienta);
   const candidatos = catalogo.filter((p) => t.includes(normal(nombre(p))));
   if (!candidatos.length) return [];
@@ -85,18 +89,18 @@ function responder(catalogo, marca, color, textoClienta) {
   if (exactos.length) {
     const lineas = exactos.map((p) => `• ${nombre(p)}: ${precioTexto(p)} (${tallasTexto(p)})`);
     return {
-      texto: `¡Buena elección! 👟\n${lineas.join('\n')}\n\n¿Qué talla buscas? Escríbeme el número (por ejemplo: 24)`,
+      texto: `¡Buena elección! 👟\n${lineas.join('\n')}\n\n${preguntaTalla(exactos[0])}`,
       tarjetas: exactos.slice(0, 3),
       producto: exactos[0],
-      chips: ['Quiero comprarlo', 'Ver otro modelo', 'Hablar con asesora'],
+      chips: chipsProducto(exactos[0]),
     };
   }
 
   // Si Dialogflow no detectó la marca, el webhook la pide (con botones de ejemplo)
   if (!marca) {
     return {
-      texto: '¿De qué modelo quieres saber el precio? 👟 Por ejemplo: Snoopy, Kuromi o Converse',
-      chips: ['precio snoopy', 'precio kuromi', 'precio converse'],
+      texto: '¿Qué modelo te interesa? 👟 Elige una marca en "Ver opciones" o escríbeme el personaje (por ejemplo: Snoopy).',
+      chips: menuMarcas(catalogo),
     };
   }
 
@@ -118,19 +122,41 @@ function responder(catalogo, marca, color, textoClienta) {
     const uno = encontrados.length === 1;
     return {
       texto: `Esto tengo de ${marca}${color ? ' en ' + color : ''}:\n${lineas.join('\n')}` +
-        (uno ? '\n\n¿Qué talla buscas? Escríbeme el número (por ejemplo: 24)' : ''),
+        (uno ? `\n\n${preguntaTalla(encontrados[0])}` : '\n\n¿Cuál te gusta? Elígelo en "Ver opciones" 👇'),
       tarjetas: encontrados,
       producto: uno ? encontrados[0] : null,
-      chips: uno ? ['Quiero comprarlo', 'Ver otro modelo', 'Hablar con asesora'] : encontrados.map((p) => `precio ${nombre(p)}`),
+      chips: uno ? chipsProducto(encontrados[0]) : encontrados.map((p) => `precio ${nombre(p)}`),
     };
   }
   const precios = encontrados.filter((p) => p.precio).map((p) => p.precio);
   const min = Math.min(...precios), max = Math.max(...precios);
   const rango = !precios.length ? '' : min === max ? ` y cuestan ${pesos(min)}` : ` desde ${pesos(min)} hasta ${pesos(max)}`;
   return {
-    texto: `Tengo ${encontrados.length} modelos de ${marca}${rango}. ¿Cuál quieres ver?`,
+    texto: `Tengo ${encontrados.length} modelos de ${marca}${rango}. Desliza las fotos o elige uno en "Ver opciones" 👇`,
+    tarjetas: encontrados,
     chips: [...new Set(encontrados.map(nombre))].slice(0, 10).map((n) => `precio ${n}`),
   };
+}
+
+// Botones del siguiente paso para UN producto: sus tallas (si las conocemos) + otras salidas
+function chipsProducto(p) {
+  const r = rangoTallas(p.tallas);
+  if (!r) return ['Quiero comprarlo', 'Ver otro modelo', 'Hablar con asesora'];
+  const tallas = [];
+  for (let t = Math.ceil(r.min); t <= r.max && tallas.length < 8; t++) tallas.push(`talla ${t}`);
+  return [...tallas, 'Ver otro modelo', 'Hablar con asesora'];
+}
+const preguntaTalla = (p) => rangoTallas(p.tallas)
+  ? '¿Qué talla buscas? Elígela en "Ver opciones" o escríbeme el número (por ejemplo: 24 o 24.5)'
+  : '¿Qué talla buscas? Escríbeme el número (por ejemplo: 24)';
+
+// Menú de marcas: las 9 con más modelos + catálogo completo
+function menuMarcas(catalogo) {
+  const cuenta = {};
+  catalogo.forEach((p) => p.marcas.forEach((m) => { if (m !== 'disney' && m !== 'sanrio') cuenta[m] = (cuenta[m] || 0) + 1; }));
+  const titulo = (m) => m.replace(/(^|[\s&])(\S)/g, (x, a, b) => a + b.toUpperCase());
+  const top = Object.entries(cuenta).sort((a, b) => b[1] - a[1]).slice(0, 9).map(([m]) => `precio ${titulo(m)}`);
+  return [...top, 'Ver catálogo completo'];
 }
 
 // ---------- 3b. Tallas y compra (usan el producto que la clienta estaba viendo) ----------
@@ -143,8 +169,8 @@ function rangoTallas(txt) {
 function responderTalla(producto, talla, comprando) {
   if (!producto) {
     return {
-      texto: `Claro 🙂 ¿De qué modelo quieres saber si hay talla ${talla || ''}? Escríbeme la marca o el personaje (por ejemplo: Snoopy).`.replace('  ', ' '),
-      chips: ['precio snoopy', 'precio kuromi', 'precio converse'],
+      texto: `Claro 🙂 ¿De qué modelo quieres saber si hay talla ${talla || ''}? Elige una marca o escríbeme el personaje.`.replace('  ', ' '),
+      chips: null, menu: true,
     };
   }
   if (!talla) return { texto: `¿Qué talla buscas de los ${nombre(producto)}? Escríbeme el número (por ejemplo: 24)`, producto };
@@ -160,26 +186,26 @@ function responderTalla(producto, talla, comprando) {
   if (talla >= r.min && talla <= r.max) {
     return {
       texto: `¡Sí! 🙌 Los ${nombre(producto)} se manejan de la ${r.min} a la ${r.max}, así que la ${talla} sí entra.\nCuestan ${precioTexto(producto)}. ¿Te los aparto?`,
-      producto, talla, chips: ['Quiero comprarlo', 'Ver otro modelo', 'Hablar con asesora'],
+      producto, talla, chips: ['Sí, apártalos', 'Ver otro modelo', 'Hablar con asesora'],
     };
   }
   return {
-    texto: `Uy 😔 los ${nombre(producto)} solo llegan de la ${r.min} a la ${r.max}, no hay ${talla}. ¿Te muestro otro modelo?`,
-    producto, chips: ['Ver otro modelo', 'Hablar con asesora'],
+    texto: `Uy 😔 los ${nombre(producto)} solo llegan de la ${r.min} a la ${r.max}, no hay ${talla}. ¿Quieres otra talla u otro modelo?`,
+    producto, chips: chipsProducto(producto),
   };
 }
 
 function responderCompra(producto, talla, confirmarTalla) {
   if (!producto) {
-    return { texto: '¡Con gusto! 🛍️ ¿Qué modelo te gustaría comprar? Escríbeme la marca o el personaje.', chips: ['precio snoopy', 'precio kuromi', 'precio converse'] };
+    return { texto: '¡Con gusto! 🛍️ ¿Qué modelo te gustaría comprar? Elige una marca o escríbeme el personaje.', menu: true };
   }
   // Primero la talla: ninguna vendedora cierra un pedido sin saberla
   if (!talla) {
     const r = rangoTallas(producto.tallas);
     const rango = r ? ` (los manejamos de la ${r.min} a la ${r.max})` : '';
     return {
-      texto: `¡Perfecto! 🛍️ ¿En qué talla quieres tus ${nombre(producto)}${rango}? Escríbeme el número, por ejemplo: 24`,
-      producto, comprando: true,
+      texto: `¡Perfecto! 🛍️ ¿En qué talla quieres tus ${nombre(producto)}${rango}? Elígela en "Ver opciones" o escríbeme el número.`,
+      producto, comprando: true, chips: r ? chipsProducto(producto) : null,
     };
   }
   const extra = confirmarTalla ? `confirmar que haya talla ${talla}, el pago y el envío` : 'confirmar el pago y el envío';
@@ -204,12 +230,18 @@ function tarjeta(p) {
   return items;
 }
 
-function formatoDialogflow({ texto, chips, tarjetas, producto, talla, comprando }, sesion) {
+function formatoDialogflow({ texto, chips, tarjetas, producto, talla, comprando, menu }, sesion, catalogo) {
   const rich = [];
-  if (tarjetas) tarjetas.forEach((p) => rich.push(tarjeta(p)));
+  if (menu) chips = menuMarcas(catalogo);
+  // Muchos productos: en la web solo botones; en WhatsApp, carrusel del catálogo de Meta
+  const carrusel = (tarjetas || []).filter((p) => p.enMeta).slice(0, 10).map((p) => p.sku);
+  if (tarjetas && tarjetas.length <= 3) tarjetas.forEach((p) => rich.push(tarjeta(p)));
   if (chips) rich.push([{ type: 'chips', options: chips.map((text) => ({ text })) }]);
   const mensajes = [{ text: { text: [texto] } }];
-  if (rich.length) mensajes.push({ payload: { richContent: rich } });
+  const payload = {};
+  if (rich.length) payload.richContent = rich;
+  if (carrusel.length) payload.whatsapp = { carrusel, fotosRespaldo: tarjetas.length <= 3 };
+  if (Object.keys(payload).length) mensajes.push({ payload });
   const respuesta = { fulfillmentText: texto, fulfillmentMessages: mensajes };
   if (producto && sesion) {
     // Memoria de corto plazo: los próximos 5 mensajes el bot sabe qué producto está viendo la clienta
@@ -243,9 +275,12 @@ module.exports = async (req, res) => {
   const ctx = leerContexto(qr, catalogo);
   let r;
   if (qr.action === 'talla.consultar') r = responderTalla(ctx.producto, Number(params.talla) || null, ctx.comprando);
-  else if (qr.action === 'compra.iniciar') r = responderCompra(ctx.producto, ctx.talla);
+  else if (qr.action === 'compra.iniciar') {
+    const porSku = catalogo.find((p) => p.sku === skuEnTexto(qr.queryText));
+    r = porSku ? responderCompra(porSku, null) : responderCompra(ctx.producto, ctx.talla);
+  }
   else r = responder(catalogo, params.personaje_marca, params.color, qr.queryText);
-  res.status(200).json(formatoDialogflow(r, sesion));
+  res.status(200).json(formatoDialogflow(r, sesion, catalogo));
 };
 
-module.exports._test = { responder, responderTalla, responderCompra, rangoTallas, catalogoActual, aNumero };
+module.exports._test = { formatoDialogflow, menuMarcas, chipsProducto, responder, responderTalla, responderCompra, rangoTallas, catalogoActual, aNumero };

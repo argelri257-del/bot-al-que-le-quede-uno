@@ -73,9 +73,11 @@ function aMensajesWhatsApp(qr) {
   let texto = '';
   let opciones = [];
   const fotos = [];
+  let whatsappExtra = null;
 
   for (const m of qr.fulfillmentMessages || []) {
     if (m.text && m.text.text && !texto) texto = m.text.text.join('\n');
+    if (m.payload && m.payload.whatsapp) whatsappExtra = m.payload.whatsapp;
     const rich = m.payload && m.payload.richContent;
     if (rich) {
       for (const grupo of rich) {
@@ -98,16 +100,30 @@ function aMensajesWhatsApp(qr) {
   }
 
   // Lo que ve la clienta en el botón/lista (sin "precio"); el id sí lo lleva para que Dialogflow entienda
-  const ETIQUETAS = { precio: 'Ver precios', 'cuanto tarda el envio': 'Tiempo de entrega' };
+  const ETIQUETAS = { precio: 'Ver precios', 'cuanto tarda el envio': 'Tiempo de entrega', 'Ver catálogo completo': '📒 Catálogo completo' };
   const etiqueta = (o) => ETIQUETAS[o] || o.replace(/^precio\s+/i, '');
   const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  // Fotos primero (máximo 3), luego el texto con botones o lista
-  fotos.slice(0, 3).forEach((f) => mensajes.push({ type: 'image', image: f }));
+  // Carrusel del catálogo de Meta (2 a 10 productos). Si Meta lo rechaza, se mandan las fotos.
+  const skus = (whatsappExtra && whatsappExtra.carrusel) || [];
+  const fotosMsgs = fotos.slice(0, 3).map((f) => ({ type: 'image', image: f }));
+  if (skus.length >= 2 && process.env.CATALOG_ID) {
+    mensajes.push({
+      type: 'interactive',
+      interactive: {
+        type: 'carousel',
+        body: { text: 'Desliza para ver los modelos 👉' },
+        action: { cards: skus.map((sku, i) => ({ card_index: i, type: 'product', action: { product_retailer_id: sku, catalog_id: process.env.CATALOG_ID } })) },
+      },
+      _respaldo: fotosMsgs,
+    });
+  } else {
+    fotosMsgs.forEach((f) => mensajes.push(f));
+  }
 
   if (opciones.length === 0) {
     mensajes.push({ type: 'text', text: { body: texto } });
-  } else if (opciones.length <= 3) {
+  } else if (opciones.length <= 3 && opciones.every((o) => etiqueta(o).length <= 20)) {
     // Botones de respuesta rápida (máximo 3, título de 20 caracteres)
     mensajes.push({
       type: 'interactive',
@@ -140,13 +156,32 @@ const normalizar = (tel) => (/^521\d{10}$/.test(tel) ? '52' + tel.slice(3) : tel
 
 async function enviar(telefono, mensaje) {
   telefono = normalizar(telefono);
+  const { _respaldo, ...limpio } = mensaje;
   const resp = await fetch(`${GRAPH}/${process.env.WA_PHONE_NUMBER_ID}/messages`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.WA_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ messaging_product: 'whatsapp', to: telefono, ...mensaje }),
+    body: JSON.stringify({ messaging_product: 'whatsapp', to: telefono, ...limpio }),
   });
   const json = await resp.json();
-  if (json.error) console.error('Error al enviar a WhatsApp:', json.error.message);
+  if (json.error) {
+    console.error('Error al enviar a WhatsApp:', json.error.message);
+    if (_respaldo) for (const r of _respaldo) await enviar(telefono, r);   // plan B: fotos sueltas
+    return false;
+  }
+  return true;
+}
+
+// Catálogo completo de Meta (botón "Ver catálogo")
+async function enviarCatalogo(telefono) {
+  const ok = await enviar(telefono, {
+    type: 'interactive',
+    interactive: {
+      type: 'catalog_message',
+      body: { text: 'Aquí está todo nuestro catálogo 👟. Toca "Ver catálogo", agrega lo que te guste al carrito y envíamelo.' },
+      action: { name: 'catalog_message', parameters: { thumbnail_product_retailer_id: process.env.WA_CATALOG_THUMB || 'AQ-D001' } },
+    },
+  });
+  if (!ok) await enviar(telefono, { type: 'text', text: { body: 'Por ahora no pude abrir el catálogo 😥. Escríbeme una marca o personaje (por ejemplo: Snoopy) y te muestro los modelos.' } });
 }
 
 // ---------- 5. Leer el mensaje que llegó ----------
@@ -155,7 +190,15 @@ function leerMensaje(body) {
   const msg = valor && valor.messages && valor.messages[0];
   if (!msg) return null;                       // avisos de "entregado/leído": se ignoran
   let texto = null;
-  if (msg.type === 'text') texto = msg.text.body;
+  if (msg.type === 'text') {
+    texto = msg.text.body;
+    // Un número suelto como "24" o "24.5" es una talla
+    const n = texto.trim().match(/^(\d{2})(?:[.,](5))?$/);
+    if (n) texto = `talla ${n[1]}${n[2] ? '.5' : ''}`;
+  }
+  if (msg.type === 'order' && msg.order && msg.order.product_items && msg.order.product_items.length) {
+    texto = `quiero comprar ${msg.order.product_items[0].product_retailer_id}`;   // carrito enviado desde el catálogo
+  }
   if (msg.type === 'interactive') {
     const r = msg.interactive.button_reply || msg.interactive.list_reply;
     texto = r && r.id;                         // al tocar un botón mandamos el texto completo de la opción
@@ -182,8 +225,12 @@ module.exports = async (req, res) => {
       await enviar(entrada.telefono, { type: 'text', text: { body: 'Por ahora solo entiendo mensajes de texto 🙂. ¿En qué te ayudo?' } });
     } else {
       console.log('WhatsApp de', entrada.telefono.slice(-4), ':', entrada.texto);
-      const qr = await preguntarDialogflow(entrada.texto, entrada.telefono);
-      for (const m of aMensajesWhatsApp(qr)) await enviar(entrada.telefono, m);
+      if (/^ver cat[aá]logo( completo)?$/i.test(entrada.texto.trim())) {
+        await enviarCatalogo(entrada.telefono);
+      } else {
+        const qr = await preguntarDialogflow(entrada.texto, entrada.telefono);
+        for (const m of aMensajesWhatsApp(qr)) await enviar(entrada.telefono, m);
+      }
     }
   } catch (err) {
     console.error(err.message);
