@@ -147,7 +147,7 @@ function chipsProducto(p) {
   return [...tallas, 'Ver otro modelo', 'Hablar con asesora'];
 }
 const preguntaTalla = (p) => rangoTallas(p.tallas)
-  ? '¿Qué talla buscas? Elígela en "Ver opciones" o escríbeme el número (por ejemplo: 24 o 24.5)'
+  ? '¿Qué talla buscas? Elígela en "Ver tallas" o escríbeme el número (por ejemplo: 24 o 24.5)'
   : '¿Qué talla buscas? Escríbeme el número (por ejemplo: 24)';
 
 // Menú de marcas: las 9 con más modelos + catálogo completo
