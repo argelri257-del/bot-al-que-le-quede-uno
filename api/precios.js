@@ -67,7 +67,26 @@ const precioTexto = (p) => (p.precio ? pesos(p.precio) : 'precio por confirmar')
 const tallasTexto = (p) => (p.tallas ? `tallas ${p.tallas}` : 'pregunta por tu talla');
 const nombre = (p) => `${p.modelo} ${p.color ? p.color.toLowerCase() : ''}`.trim();
 
-function responder(catalogo, marca, color) {
+// Quita acentos y mayúsculas para comparar textos
+const normal = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
+
+// Si la clienta eligió un modelo de la lista, el texto trae su nombre completo:
+// buscamos ese modelo exacto (el nombre más largo que aparezca en el texto)
+function modeloExacto(catalogo, textoClienta) {
+  const t = normal(textoClienta);
+  const candidatos = catalogo.filter((p) => t.includes(normal(nombre(p))));
+  if (!candidatos.length) return [];
+  const largo = Math.max(...candidatos.map((p) => nombre(p).length));
+  return candidatos.filter((p) => nombre(p).length === largo);
+}
+
+function responder(catalogo, marca, color, textoClienta) {
+  const exactos = modeloExacto(catalogo, textoClienta);
+  if (exactos.length) {
+    const lineas = exactos.map((p) => `• ${nombre(p)}: ${precioTexto(p)} (${tallasTexto(p)})`);
+    return { texto: `¡Buena elección! 👟\n${lineas.join('\n')}`, tarjetas: exactos.slice(0, 3) };
+  }
+
   const deMarca = catalogo.filter((p) => p.marcas.includes(marca));
   const encontrados = color ? deMarca.filter((p) => p.colores.includes(color)) : deMarca;
 
@@ -78,7 +97,7 @@ function responder(catalogo, marca, color) {
     const otros = [...new Set(deMarca.map((p) => p.color).filter(Boolean))];
     return {
       texto: `De ${marca} no tengo en ${color} 😔, pero sí en: ${otros.join(', ')}. ¿Cuál te late?`,
-      chips: otros.slice(0, 6).map((c) => `${marca} ${c.toLowerCase()}`),
+      chips: [...new Set(deMarca.map(nombre))].slice(0, 10).map((n) => `precio ${n}`),
     };
   }
   if (encontrados.length <= 3) {
@@ -90,7 +109,7 @@ function responder(catalogo, marca, color) {
   const rango = !precios.length ? '' : min === max ? ` y cuestan ${pesos(min)}` : ` desde ${pesos(min)} hasta ${pesos(max)}`;
   return {
     texto: `Tengo ${encontrados.length} modelos de ${marca}${rango}. ¿Cuál quieres ver?`,
-    chips: [...new Set(encontrados.map(nombre))].slice(0, 8),
+    chips: [...new Set(encontrados.map(nombre))].slice(0, 10).map((n) => `precio ${n}`),
   };
 }
 
@@ -127,7 +146,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({ fulfillmentText: qr.fulfillmentText || 'Perdón, no entendí. ¿Me lo dices de otra forma?' });
   }
   const catalogo = await catalogoActual();
-  res.status(200).json(formatoDialogflow(responder(catalogo, params.personaje_marca, params.color)));
+  res.status(200).json(formatoDialogflow(responder(catalogo, params.personaje_marca, params.color, qr.queryText)));
 };
 
 module.exports._test = { responder, catalogoActual, aNumero };

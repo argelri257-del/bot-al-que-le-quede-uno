@@ -91,6 +91,10 @@ function aMensajesWhatsApp(qr) {
   }
   if (!texto) texto = qr.fulfillmentText || 'Perdón, no entendí. ¿Me lo dices de otra forma?';
 
+  // Lo que ve la clienta en el botón/lista (sin "precio"); el id sí lo lleva para que Dialogflow entienda
+  const etiqueta = (o) => o.replace(/^precio\s+/i, '');
+  const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
   // Fotos primero (máximo 3), luego el texto con botones o lista
   fotos.slice(0, 3).forEach((f) => mensajes.push({ type: 'image', image: f }));
 
@@ -103,7 +107,7 @@ function aMensajesWhatsApp(qr) {
       interactive: {
         type: 'button',
         body: { text: corta(texto, 1024) },
-        action: { buttons: opciones.map((o) => ({ type: 'reply', reply: { id: corta(o, 256), title: corta(o, 20) } })) },
+        action: { buttons: opciones.map((o) => ({ type: 'reply', reply: { id: corta(o, 256), title: corta(capital(etiqueta(o)), 20) } })) },
       },
     });
   } else {
@@ -115,7 +119,7 @@ function aMensajesWhatsApp(qr) {
         body: { text: corta(texto, 1024) },
         action: {
           button: 'Ver opciones',
-          sections: [{ title: 'Modelos', rows: opciones.slice(0, 10).map((o) => ({ id: corta(o, 200), title: corta(o, 24), description: o.length > 24 ? corta(o, 72) : undefined })) }],
+          sections: [{ title: 'Modelos', rows: opciones.slice(0, 10).map((o) => ({ id: corta(o, 200), title: corta(capital(etiqueta(o)), 24), description: etiqueta(o).length > 24 ? corta(capital(etiqueta(o)), 72) : undefined })) }],
         },
       },
     });
