@@ -91,8 +91,15 @@ function aMensajesWhatsApp(qr) {
   }
   if (!texto) texto = qr.fulfillmentText || 'Perdón, no entendí. ¿Me lo dices de otra forma?';
 
+  // Si Dialogflow no entendió (fallback), nunca dejamos a la clienta sin salida
+  if (qr.intent && qr.intent.isFallback) {
+    texto = 'Perdón, no te entendí 😅. Esto es lo que puedo hacer por ti:';
+    opciones = ['precio', 'cuanto tarda el envio', 'Hablar con asesora'];
+  }
+
   // Lo que ve la clienta en el botón/lista (sin "precio"); el id sí lo lleva para que Dialogflow entienda
-  const etiqueta = (o) => o.replace(/^precio\s+/i, '');
+  const ETIQUETAS = { precio: 'Ver precios', 'cuanto tarda el envio': 'Tiempo de entrega' };
+  const etiqueta = (o) => ETIQUETAS[o] || o.replace(/^precio\s+/i, '');
   const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   // Fotos primero (máximo 3), luego el texto con botones o lista

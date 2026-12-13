@@ -84,7 +84,12 @@ function responder(catalogo, marca, color, textoClienta) {
   const exactos = modeloExacto(catalogo, textoClienta);
   if (exactos.length) {
     const lineas = exactos.map((p) => `• ${nombre(p)}: ${precioTexto(p)} (${tallasTexto(p)})`);
-    return { texto: `¡Buena elección! 👟\n${lineas.join('\n')}`, tarjetas: exactos.slice(0, 3) };
+    return {
+      texto: `¡Buena elección! 👟\n${lineas.join('\n')}\n\n¿Qué talla buscas? Escríbeme el número (por ejemplo: 24)`,
+      tarjetas: exactos.slice(0, 3),
+      producto: exactos[0],
+      chips: ['Quiero comprarlo', 'Ver otro modelo', 'Hablar con asesora'],
+    };
   }
 
   // Si Dialogflow no detectó la marca, el webhook la pide (con botones de ejemplo)
@@ -110,7 +115,14 @@ function responder(catalogo, marca, color, textoClienta) {
   }
   if (encontrados.length <= 3) {
     const lineas = encontrados.map((p) => `• ${nombre(p)}: ${precioTexto(p)} (${tallasTexto(p)})`);
-    return { texto: `Esto tengo de ${marca}${color ? ' en ' + color : ''}:\n${lineas.join('\n')}`, tarjetas: encontrados };
+    const uno = encontrados.length === 1;
+    return {
+      texto: `Esto tengo de ${marca}${color ? ' en ' + color : ''}:\n${lineas.join('\n')}` +
+        (uno ? '\n\n¿Qué talla buscas? Escríbeme el número (por ejemplo: 24)' : ''),
+      tarjetas: encontrados,
+      producto: uno ? encontrados[0] : null,
+      chips: uno ? ['Quiero comprarlo', 'Ver otro modelo', 'Hablar con asesora'] : encontrados.map((p) => `precio ${nombre(p)}`),
+    };
   }
   const precios = encontrados.filter((p) => p.precio).map((p) => p.precio);
   const min = Math.min(...precios), max = Math.max(...precios);
@@ -121,6 +133,58 @@ function responder(catalogo, marca, color, textoClienta) {
   };
 }
 
+// ---------- 3b. Tallas y compra (usan el producto que la clienta estaba viendo) ----------
+// "22–27" -> { min: 22, max: 27 }
+function rangoTallas(txt) {
+  const n = String(txt || '').match(/\d+(\.\d)?/g);
+  return n && n.length >= 2 ? { min: Number(n[0]), max: Number(n[n.length - 1]) } : null;
+}
+
+function responderTalla(producto, talla) {
+  if (!producto) {
+    return {
+      texto: `Claro 🙂 ¿De qué modelo quieres saber si hay talla ${talla || ''}? Escríbeme la marca o el personaje (por ejemplo: Snoopy).`.replace('  ', ' '),
+      chips: ['precio snoopy', 'precio kuromi', 'precio converse'],
+    };
+  }
+  if (!talla) return { texto: `¿Qué talla buscas de los ${nombre(producto)}? Escríbeme el número (por ejemplo: 24)`, producto };
+  const r = rangoTallas(producto.tallas);
+  if (!r) {
+    return {
+      texto: `Déjame confirmar si hay talla ${talla} en ${nombre(producto)} 🙏. Te comunico con una asesora para revisarlo.`,
+      producto, talla, chips: ['Hablar con asesora', 'Ver otro modelo'],
+    };
+  }
+  if (talla >= r.min && talla <= r.max) {
+    return {
+      texto: `¡Sí! 🙌 Los ${nombre(producto)} se manejan de la ${r.min} a la ${r.max}, así que la ${talla} sí entra.\nCuestan ${precioTexto(producto)}. ¿Te los aparto?`,
+      producto, talla, chips: ['Quiero comprarlo', 'Ver otro modelo', 'Hablar con asesora'],
+    };
+  }
+  return {
+    texto: `Uy 😔 los ${nombre(producto)} solo llegan de la ${r.min} a la ${r.max}, no hay ${talla}. ¿Te muestro otro modelo?`,
+    producto, chips: ['Ver otro modelo', 'Hablar con asesora'],
+  };
+}
+
+function responderCompra(producto, talla) {
+  if (!producto) {
+    return { texto: '¡Con gusto! 🛍️ ¿Qué modelo te gustaría comprar? Escríbeme la marca o el personaje.', chips: ['precio snoopy', 'precio kuromi', 'precio converse'] };
+  }
+  const t = talla ? ` talla ${talla}` : '';
+  return {
+    texto: `¡Excelente elección! 🎉\nTu pedido: ${nombre(producto)}${t} — ${precioTexto(producto)}.\n\nUna asesora te escribe en breve para confirmar ${talla ? 'el pago y el envío' : 'tu talla, el pago y el envío'} 📦. ¡Gracias por comprar en Al que le quede uno!`,
+    producto, talla,
+  };
+}
+
+// Lee el producto que la clienta estaba viendo (Dialogflow lo guarda en el contexto "producto_elegido")
+function leerContexto(qr, catalogo) {
+  const ctx = (qr.outputContexts || []).find((c) => c.name.endsWith('/contexts/producto_elegido'));
+  const p = (ctx && ctx.parameters) || {};
+  return { producto: catalogo.find((x) => x.sku === p.sku) || null, talla: p.talla || null };
+}
+
 // ---------- 4. Formato de Dialogflow ----------
 function tarjeta(p) {
   const items = [];
@@ -129,13 +193,22 @@ function tarjeta(p) {
   return items;
 }
 
-function formatoDialogflow({ texto, chips, tarjetas }) {
+function formatoDialogflow({ texto, chips, tarjetas, producto, talla }, sesion) {
   const rich = [];
   if (tarjetas) tarjetas.forEach((p) => rich.push(tarjeta(p)));
   if (chips) rich.push([{ type: 'chips', options: chips.map((text) => ({ text })) }]);
   const mensajes = [{ text: { text: [texto] } }];
   if (rich.length) mensajes.push({ payload: { richContent: rich } });
-  return { fulfillmentText: texto, fulfillmentMessages: mensajes };
+  const respuesta = { fulfillmentText: texto, fulfillmentMessages: mensajes };
+  if (producto && sesion) {
+    // Memoria de corto plazo: los próximos 5 mensajes el bot sabe qué producto está viendo la clienta
+    respuesta.outputContexts = [{
+      name: `${sesion}/contexts/producto_elegido`,
+      lifespanCount: 5,
+      parameters: { sku: producto.sku, talla: talla || '' },
+    }];
+  }
+  return respuesta;
 }
 
 // ---------- 5. Punto de entrada (Vercel) ----------
@@ -150,11 +223,18 @@ module.exports = async (req, res) => {
   const params = qr.parameters || {};
   console.log('Pregunta:', qr.queryText, '| Parámetros:', JSON.stringify(params));
 
-  if (qr.action !== 'precio.consultar') {
+  const sesion = req.body.session;
+  const acciones = ['precio.consultar', 'talla.consultar', 'compra.iniciar'];
+  if (!acciones.includes(qr.action)) {
     return res.status(200).json({ fulfillmentText: qr.fulfillmentText || 'Perdón, no entendí. ¿Me lo dices de otra forma?' });
   }
   const catalogo = await catalogoActual();
-  res.status(200).json(formatoDialogflow(responder(catalogo, params.personaje_marca, params.color, qr.queryText)));
+  const ctx = leerContexto(qr, catalogo);
+  let r;
+  if (qr.action === 'talla.consultar') r = responderTalla(ctx.producto, Number(params.talla) || null);
+  else if (qr.action === 'compra.iniciar') r = responderCompra(ctx.producto, ctx.talla);
+  else r = responder(catalogo, params.personaje_marca, params.color, qr.queryText);
+  res.status(200).json(formatoDialogflow(r, sesion));
 };
 
-module.exports._test = { responder, catalogoActual, aNumero };
+module.exports._test = { responder, responderTalla, responderCompra, rangoTallas, catalogoActual, aNumero };
