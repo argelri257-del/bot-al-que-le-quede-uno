@@ -94,13 +94,16 @@ function aMensajesWhatsApp(qr) {
   if (!texto) texto = qr.fulfillmentText || 'Perdón, no entendí. ¿Me lo dices de otra forma?';
 
   // Si Dialogflow no entendió (fallback), nunca dejamos a la clienta sin salida
-  if (qr.intent && qr.intent.isFallback) {
-    texto = 'Perdón, no te entendí 😅. Esto es lo que puedo hacer por ti:';
-    opciones = ['precio', 'cuanto tarda el envio', 'Hablar con asesora'];
+  const MENU = ['precio', 'cuanto tarda el envio', 'Hablar con asesora'];
+  if (qr.intent && qr.intent.isFallback && !opciones.length) {
+    texto = '😅 Perdón, no te entendí.\n\n¿Qué quieres hacer?';
+    opciones = MENU;
   }
+  // Regla del flujo: ningún mensaje termina sin botones
+  if (!opciones.length) opciones = MENU;
 
   // Lo que ve la clienta en el botón/lista (sin "precio"); el id sí lo lleva para que Dialogflow entienda
-  const ETIQUETAS = { precio: 'Ver precios', 'cuanto tarda el envio': 'Tiempo de entrega', 'Ver catálogo completo': '📒 Catálogo completo' };
+  const ETIQUETAS = { precio: 'Ver precios', 'cuanto tarda el envio': 'Tiempo de entrega', 'Ver catálogo completo': '📒 Catálogo completo', 'Hablar con asesora': 'Hablar con asesora' };
   const etiqueta = (o) => ETIQUETAS[o] || o.replace(/^precio\s+/i, '');
   const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
