@@ -134,6 +134,19 @@ function aMensajesWhatsApp(qr) {
       },
     });
   } else {
+    // Si todas las opciones empiezan igual (ej. "Converse Chuck Taylor ..."), eso va de encabezado
+    // y cada opción muestra solo lo que la distingue ("Negro", "Vino"...). Así nada se corta.
+    const SALIDAS = ['Ver otro modelo', 'Hablar con asesora', 'Ver catálogo completo', 'Quiero comprarlo', 'Sí, apártalos'];
+    const palabras = opciones.filter((o) => !SALIDAS.includes(o)).map((o) => etiqueta(o).split(' '));
+    let n = 0;
+    while (palabras.length > 1 && palabras.every((p) => p.length > n && p[n].toLowerCase() === palabras[0][n].toLowerCase())) n++;
+    const comun = n > 0 && !/^talla$/i.test(palabras[0][0]) ? palabras[0].slice(0, n).join(' ') : '';
+    const sinPrefijo = (o) => {
+      const e = etiqueta(o);
+      if (!comun || SALIDAS.includes(o)) return e;
+      const resto = e.split(' ').slice(n).join(' ');
+      return resto || e;                     // si no queda nada (ej. "Converse Chuck Taylor"), se deja completo
+    };
     // Lista desplegable (máximo 10 opciones, título de 24 caracteres)
     mensajes.push({
       type: 'interactive',
@@ -142,7 +155,7 @@ function aMensajesWhatsApp(qr) {
         body: { text: corta(texto, 1024) },
         action: {
           button: nombreBoton(opciones),
-          sections: [{ title: tituloLista(opciones), rows: opciones.slice(0, 10).map((o) => ({ id: corta(o, 200), title: corta(capital(etiqueta(o)), 24), description: etiqueta(o).length > 24 ? corta(capital(etiqueta(o)), 72) : undefined })) }],
+          sections: [{ title: corta(comun ? capital(comun) : tituloLista(opciones), 24), rows: opciones.slice(0, 10).map((o) => ({ id: corta(o, 200), title: corta(capital(sinPrefijo(o)), 24) })) }],
         },
       },
     });
